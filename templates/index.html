@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Success Predictor</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=2.1">
+    
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        
+        
+        <div class="card">
+            <h1>Startup Predictor</h1>
+            <p class="subtitle">Analyze Your Startup Before It's Too Late</p>
+
+            <form id="prediction-form">
+               
+                <div class="form-group">
+                    <label for="funding">Total Funding (USD)</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-dollar-sign"></i>
+                        <input type="number" id="funding" placeholder="e.g. 1000000" required min="0">
+                    </div>
+                </div>
+
+                
+                <div class="form-group">
+                    <label for="milestones">Milestones Achieved</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-flag-checkered"></i>
+                        <input type="number" id="milestones" placeholder="e.g. 3" required min="0">
+                    </div>
+                </div>
+
+                
+                <div class="form-group">
+                    <label for="relationships">Strategic Relationships</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-handshake"></i>
+                        <input type="number" id="relationships" placeholder="e.g. 5" required min="0">
+                    </div>
+                </div>
+
+                
+                <div class="form-group">
+                    <label for="rounds">Funding Rounds</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <input type="number" id="rounds" placeholder="e.g. 2" required min="0">
+                    </div>
+                </div>
+
+                
+                <div id="error-message" class="hidden error-msg">
+                    <i class="fa-solid fa-circle-exclamation"></i> <span id="error-text"></span>
+                </div>
+
+                
+                <button type="submit" id="submit-btn">
+                    <span id="btn-text">Calculate Viability</span>
+                    <i id="btn-spinner" class="fa-solid fa-circle-notch fa-spin hidden"></i>
+                </button>
+            </form>
+        </div>
+
+        
+        <div class="card" style="display: flex; flex-direction: column;">
+            
+            
+            <div id="placeholder-section">
+                <div class="placeholder-icon">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+                <h3 style="color: white; font-size: 1.25rem; text-transform: none;">Awaiting Metrics</h3>
+                <p class="subtitle" style="margin-top: 0.5rem; max-width: 250px;">Enter your startup's core metrics to generate an AI predictive analysis profile.</p>
+            </div>
+
+          
+            <div id="results-section" class="hidden result-section">
+                
+                
+                <div class="score-card">
+                    <div>
+                        <h3><i class="fa-solid fa-ranking-star"></i> Startup Score</h3>
+                        <div>
+                            <span id="score-value" class="score-value">--</span>
+                            <span class="score-max">/ 100</span>
+                        </div>
+                    </div>
+                    <div id="risk-badge" class="badge">
+                        Evaluating
+                    </div>
+                </div>
+
+                
+                <div class="grid-2">
+                    <div class="stat-box">
+                        <h3>Success Prob.</h3>
+                        <span id="prob-value" class="stat-value text-blue">--%</span>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Verdict</h3>
+                        <span id="pred-value" class="stat-value">--</span>
+                    </div>
+                </div>
+
+                
+                <div class="chart-container">
+                    <h3>Input Profile</h3>
+                    <div style="width: 100%; max-width: 220px; aspect-ratio: 1 / 1; position: relative; margin-top: 1rem;">
+                        <canvas id="profileChart"></canvas>
+                    </div>
+                </div>
+
+              
+                <div class="stat-box" style="margin-top: auto;">
+                    <h3><i class="fa-solid fa-lightbulb" style="color:#f59e0b"></i> AI Strategic Insights</h3>
+                    <ul id="suggestions-list" class="suggestions-list">
+                    </ul>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="{{ url_for('static', filename='script.js') }}?v=2.1"></script>
+</body>
+</html>
